@@ -1,0 +1,22 @@
+{
+  "buildCommand": "pnpm install && pnpm run build",
+  "outputDirectory": "src/frontend/dist",
+  "installCommand": "pnpm install --prefer-offline",
+  "env": {
+    "VITE_CANISTER_ID_BACKEND": "@VITE_CANISTER_ID_BACKEND",
+    "VITE_ICP_HOST": "https://ic0.app",
+    "VITE_GROQ_API_KEY": "@VITE_GROQ_API_KEY",
+    "VITE_GEMINI_API_KEY": "@VITE_GEMINI_API_KEY",
+    "VITE_OPENWEATHER_API_KEY": "@VITE_OPENWEATHER_API_KEY",
+    "VITE_SUPABASE_URL": "@VITE_SUPABASE_URL",
+    "VITE_SUPABASE_ANON_KEY": "@VITE_SUPABASE_ANON_KEY",
+    "VITE_GOOGLE_API_KEY": "@VITE_GOOGLE_API_KEY",
+    "VITE_OPENROUTER_API_KEY": "@VITE_OPENROUTER_API_KEY"
+  },
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

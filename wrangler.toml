@@ -1,0 +1,13 @@
+# ================================================================
+# Cloudflare Pages Configuration - cropwis.ai Frontend
+# ================================================================
+# 
+# DEPLOYMENT INSTRUCTIONS:
+# 1. Run: wrangler login
+# 2. Run: pnpm build
+# 3. Run: wrangler pages deploy src/frontend/dist/ --project-name=cropwis-ai
+#
+# ================================================================
+
+name = "cropwis-ai"
+compatibility_date = "2025-01-01"

@@ -1,0 +1,428 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "DM Sans";
+    --font-mono: monospace;
+    --radius: 0.625rem;
+
+    --background: 0.98 0.01 120;
+    --foreground: 0.22 0.02 150;
+    --card: 1.0 0.01 120;
+    --card-foreground: 0.2 0.02 140;
+    --popover: 1.0 0.01 120;
+    --popover-foreground: 0.2 0.02 140;
+
+    --primary: 0.45 0.18 145;
+    --primary-foreground: 0.98 0.01 120;
+
+    --secondary: 0.7 0.12 65;
+    --secondary-foreground: 0.15 0.02 150;
+    --muted: 0.92 0.02 150;
+    --muted-foreground: 0.48 0.02 155;
+
+    --accent: 0.55 0.18 195;
+    --accent-foreground: 0.98 0.01 120;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 120;
+
+    --border: 0.88 0.02 140;
+    --input: 0.88 0.02 140;
+    --ring: 0.45 0.18 145;
+
+    --chart-1: 0.45 0.18 145;
+    --chart-2: 0.7 0.12 65;
+    --chart-3: 0.55 0.18 195;
+    --chart-4: 0.68 0.14 80;
+    --chart-5: 0.52 0.16 35;
+
+    --sidebar: 0.97 0.01 120;
+    --sidebar-foreground: 0.22 0.02 150;
+    --sidebar-primary: 0.45 0.18 145;
+    --sidebar-primary-foreground: 0.98 0.01 120;
+    --sidebar-accent: 0.88 0.02 140;
+    --sidebar-accent-foreground: 0.22 0.02 150;
+    --sidebar-border: 0.88 0.02 140;
+    --sidebar-ring: 0.45 0.18 145;
+
+    /* Feature button colors (illiterate-friendly giant buttons) */
+    --feature-crop-doctor: 0.42 0.2 142;
+    --feature-mandi-prices: 0.75 0.18 75;
+    --feature-machine-rental: 0.65 0.18 45;
+    --feature-weather: 0.5 0.19 260;
+    --feature-ai-chat: 0.58 0.2 300;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.45 0.18 145 / 1) 0%,
+      oklch(0.55 0.18 195 / 0.8) 100%
+    );
+    --gradient-subtle: linear-gradient(
+      135deg,
+      oklch(0.45 0.18 145 / 0.1) 0%,
+      oklch(0.7 0.12 65 / 0.08) 100%
+    );
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0.15 0.02 150;
+    --foreground: 0.92 0.02 125;
+    --card: 0.22 0.02 150;
+    --card-foreground: 0.92 0.02 125;
+    --popover: 0.26 0.02 145;
+    --popover-foreground: 0.92 0.02 125;
+
+    --primary: 0.65 0.16 145;
+    --primary-foreground: 0.15 0.02 150;
+
+    --secondary: 0.75 0.11 65;
+    --secondary-foreground: 0.18 0.02 140;
+    --muted: 0.26 0.02 145;
+    --muted-foreground: 0.62 0.02 160;
+
+    --accent: 0.68 0.17 195;
+    --accent-foreground: 0.15 0.02 150;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.15 0.02 150;
+
+    --border: 0.32 0.02 140;
+    --input: 0.32 0.02 140;
+    --ring: 0.65 0.16 145;
+
+    --chart-1: 0.65 0.16 145;
+    --chart-2: 0.75 0.11 65;
+    --chart-3: 0.68 0.17 195;
+    --chart-4: 0.72 0.13 80;
+    --chart-5: 0.62 0.14 35;
+
+    --sidebar: 0.22 0.02 150;
+    --sidebar-foreground: 0.92 0.02 125;
+    --sidebar-primary: 0.65 0.16 145;
+    --sidebar-primary-foreground: 0.15 0.02 150;
+    --sidebar-accent: 0.32 0.02 140;
+    --sidebar-accent-foreground: 0.87 0.02 140;
+    --sidebar-border: 0.32 0.02 140;
+    --sidebar-ring: 0.65 0.16 145;
+
+    /* Feature button colors dark mode */
+    --feature-crop-doctor: 0.62 0.18 142;
+    --feature-mandi-prices: 0.8 0.16 75;
+    --feature-machine-rental: 0.7 0.16 45;
+    --feature-weather: 0.65 0.17 260;
+    --feature-ai-chat: 0.7 0.18 300;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  .card-elevated {
+    @apply bg-card shadow-md rounded-lg;
+  }
+
+  .card-hover {
+    @apply transition-smooth hover:shadow-lg hover:scale-105 cursor-pointer;
+  }
+
+  .stat-number {
+    @apply text-2xl font-display font-bold text-primary;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-muted rounded-md;
+  }
+
+  /* Minimum touch target for mobile accessibility */
+  .min-touch {
+    min-height: 56px;
+  }
+
+  /* Icon button: 44px+ touch target */
+  .icon-button {
+    @apply w-11 h-11 min-w-11 min-h-11 rounded-md flex items-center justify-center transition-smooth hover:bg-primary/10 active:scale-95;
+  }
+
+  /* Giant feature buttons for illiterate-friendly home (80px+) */
+  .feature-button {
+    @apply w-20 h-20 min-w-20 min-h-20 rounded-2xl flex items-center justify-center transition-smooth active:scale-95 shadow-md hover:shadow-lg flex-col gap-2;
+  }
+
+  .feature-button-crop-doctor {
+    @apply bg-[oklch(var(--feature-crop-doctor))] text-white hover:brightness-110;
+  }
+
+  .feature-button-mandi-prices {
+    @apply bg-[oklch(var(--feature-mandi-prices))] text-white hover:brightness-110;
+  }
+
+  .feature-button-machine-rental {
+    @apply bg-[oklch(var(--feature-machine-rental))] text-white hover:brightness-110;
+  }
+
+  .feature-button-weather {
+    @apply bg-[oklch(var(--feature-weather))] text-white hover:brightness-110;
+  }
+
+  .feature-button-ai-chat {
+    @apply bg-[oklch(var(--feature-ai-chat))] text-white hover:brightness-110;
+  }
+
+  /* Voice input button: 48px circular, primary-green, always visible */
+  .voice-input-button {
+    @apply w-12 h-12 min-w-12 min-h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center transition-smooth hover:shadow-lg active:scale-95;
+  }
+
+  /* Audio feedback visual indicator */
+  .audio-feedback-indicator {
+    @apply fixed bottom-4 right-4 w-6 h-6 rounded-full bg-primary animate-pulse;
+  }
+
+  /* Voice input pulse animation for active recording */
+  .voice-pulse {
+    animation: voicePulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes voicePulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+  }
+
+  /* Audio waveform animation for live transcription */
+  @keyframes waveform {
+    0%,
+    100% {
+      height: 4px;
+    }
+    50% {
+      height: 12px;
+    }
+  }
+
+  .waveform-bar {
+    animation: waveform 0.6s ease-in-out infinite;
+  }
+
+  .waveform-bar:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .waveform-bar:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  /* Price/commodity card: icon + value + trend */
+  .price-card {
+    @apply bg-card rounded-lg p-4 flex items-center gap-3 shadow-md transition-smooth hover:shadow-lg;
+  }
+
+  .price-value {
+    @apply text-lg font-display font-bold text-foreground;
+  }
+
+  .price-trend {
+    @apply text-xs font-medium flex items-center gap-1;
+  }
+
+  .trend-up {
+    @apply text-emerald-600 dark:text-emerald-400;
+  }
+
+  .trend-down {
+    @apply text-red-600 dark:text-red-400;
+  }
+
+  /* Alert banner: full-width notification */
+  .alert-banner {
+    @apply w-full bg-primary/10 border-l-4 border-primary px-4 py-3 rounded flex items-center gap-3 text-sm font-medium text-foreground;
+  }
+
+  /* RTL support */
+  .rtl {
+    direction: rtl;
+  }
+
+  .rtl .ml-auto {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .rtl .mr-auto {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  /* Page entrance animation */
+  .page-enter {
+    animation: pageEnter 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* NDVI/Satellite page utilities */
+  .health-tile {
+    @apply w-16 h-16 rounded-lg flex items-center justify-center transition-smooth hover:scale-110 cursor-pointer shadow-md;
+  }
+
+  .health-excellent {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .health-good {
+    @apply bg-secondary text-secondary-foreground;
+  }
+
+  .health-fair {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  .health-poor {
+    @apply bg-destructive text-destructive-foreground;
+  }
+
+  .health-gauge {
+    @apply w-full bg-muted rounded-full h-2 overflow-hidden;
+  }
+
+  .health-gauge-fill {
+    @apply h-full bg-primary transition-all duration-1000;
+  }
+
+  /* Pest Identifier page utilities */
+  .upload-zone {
+    @apply border-2 border-dashed border-primary/30 rounded-lg p-8 text-center transition-smooth hover:border-primary/60 hover:bg-primary/5 cursor-pointer;
+  }
+
+  .pest-result-card {
+    @apply card-elevated p-4 flex flex-col gap-3 max-w-sm mx-auto;
+  }
+
+  .severity-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold;
+  }
+
+  .severity-dangerous {
+    @apply bg-destructive/20 text-destructive;
+  }
+
+  .severity-moderate {
+    @apply bg-secondary/20 text-secondary-foreground;
+  }
+
+  .severity-mild {
+    @apply bg-accent/20 text-accent;
+  }
+
+  .detection-history {
+    @apply space-y-3 max-h-96 overflow-y-auto;
+  }
+
+  .detection-item {
+    @apply flex items-center gap-3 p-3 bg-muted/40 rounded-md hover:bg-muted/60 transition-smooth;
+  }
+
+  /* AI Chatbot page utilities */
+  .chat-container {
+    @apply flex flex-col h-full max-h-screen;
+  }
+
+  .chat-messages {
+    @apply flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth;
+  }
+
+  .message-bubble {
+    @apply p-3 rounded-lg max-w-xs shadow-sm transition-smooth;
+  }
+
+  .message-user {
+    @apply bg-primary text-primary-foreground ml-auto;
+  }
+
+  .message-bot {
+    @apply bg-muted text-foreground;
+  }
+
+  .typing-indicator {
+    @apply flex items-center gap-1 p-2;
+  }
+
+  .typing-dot {
+    @apply w-2 h-2 bg-muted-foreground rounded-full animate-pulse;
+  }
+
+  .quick-action-button {
+    @apply w-full px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium border border-primary/20 transition-smooth hover:bg-primary/20 active:scale-95 text-sm;
+  }
+
+  .chat-input-area {
+    @apply border-t border-border p-4 flex gap-2 items-center;
+  }
+
+  /* Cascade animation for list items */
+  @keyframes cascadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cascade-in {
+    animation: cascadeIn 0.3s ease-out both;
+  }
+}

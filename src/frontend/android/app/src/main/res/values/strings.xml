@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">cropwis.ai</string>
+    <string name="title_activity_main">cropwis.ai</string>
+    <string name="package_name">ai.cropwis.app</string>
+    <string name="custom_url_scheme">ai.cropwis.app</string>
+</resources>
