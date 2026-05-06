@@ -26,6 +26,10 @@ const PestIdentifierPage = lazy(() => import("./pages/PestIdentifier"));
 const ChatbotPage = lazy(() => import("./pages/Chatbot"));
 const CropRecommendationPage = lazy(() => import("./pages/CropRecommendation"));
 const ApiHealthPage = lazy(() => import("./pages/ApiHealth"));
+const AboutPage = lazy(() => import("./pages/About"));
+const PrivacyPage = lazy(() => import("./pages/Privacy"));
+const TermsPage = lazy(() => import("./pages/Terms"));
+const ContactPage = lazy(() => import("./pages/Contact"));
 
 function PageLoader() {
   return (
@@ -196,6 +200,30 @@ const apiHealthRoute = createRoute({
   ),
 });
 
+const aboutRoute = createRoute({
+  getParentRoute: () => mainLayoutRoute,
+  path: "/about",
+  component: () => <ProtectedRoute>{withSuspense(AboutPage)}</ProtectedRoute>,
+});
+
+const privacyRoute = createRoute({
+  getParentRoute: () => mainLayoutRoute,
+  path: "/privacy",
+  component: () => <ProtectedRoute>{withSuspense(PrivacyPage)}</ProtectedRoute>,
+});
+
+const termsRoute = createRoute({
+  getParentRoute: () => mainLayoutRoute,
+  path: "/terms",
+  component: () => <ProtectedRoute>{withSuspense(TermsPage)}</ProtectedRoute>,
+});
+
+const contactRoute = createRoute({
+  getParentRoute: () => mainLayoutRoute,
+  path: "/contact",
+  component: () => <ProtectedRoute>{withSuspense(ContactPage)}</ProtectedRoute>,
+});
+
 const routeTree = rootRoute.addChildren([
   minimalLayoutRoute.addChildren([indexRoute, loginRoute]),
   mainLayoutRoute.addChildren([
@@ -215,6 +243,10 @@ const routeTree = rootRoute.addChildren([
     chatbotRoute,
     cropRecommendationRoute,
     apiHealthRoute,
+    aboutRoute,
+    privacyRoute,
+    termsRoute,
+    contactRoute,
   ]),
 ]);
 

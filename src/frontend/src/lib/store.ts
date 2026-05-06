@@ -9,9 +9,20 @@ import {
   setStoredLang,
 } from "./i18n";
 import { isSupabaseConfigured } from "./supabase";
+import { detectCurrencyFromCountry } from "./currency";
 
 export type UserRole = "farmer" | "admin" | "guest";
 export type ToastType = "success" | "error" | "info" | "warning";
+export type CurrencyCode = "INR" | "USD" | "EUR" | "GBP" | "JPY" | "CNY" | "AUD" | "CAD" | "SGD" | "BRL" | "MXN" | "ZAR";
+
+export interface NetworkStatus {
+  isOnline: boolean;
+  connectionType: string;
+  effectiveType: string;
+  downlink: number;
+  rtt: number;
+  saveData: boolean;
+}
 
 export interface Toast {
   id: string;
@@ -43,6 +54,26 @@ interface AppState {
   // Language
   lang: LangCode;
   setLang: (lang: LangCode) => void;
+
+  // Currency
+  currency: CurrencyCode;
+  setCurrency: (currency: CurrencyCode) => void;
+
+  // Country
+  country: string;
+  setCountry: (country: string) => void;
+
+  // Data Saving Mode
+  dataSavingMode: boolean;
+  setDataSavingMode: (enabled: boolean) => void;
+
+  // Network Status
+  networkStatus: NetworkStatus;
+  setNetworkStatus: (status: NetworkStatus) => void;
+
+  // Text Only Mode
+  textOnlyMode: boolean;
+  setTextOnlyMode: (enabled: boolean) => void;
 
   // Theme
   theme: "light" | "dark";
@@ -92,7 +123,7 @@ export const useAppStore = create<AppState>()(
         }),
 
       lang: (() => {
-        // If user has a stored preference, honour it exactly
+        // If user has a stored preference, check if it still matches browser language
         const stored = (() => {
           try {
             return localStorage.getItem("argi_lang");
@@ -100,18 +131,154 @@ export const useAppStore = create<AppState>()(
             return null;
           }
         })();
-        if (stored) return getStoredLang();
-
-        // First visit — auto-detect from browser/keyboard language
+        
         const detected = detectBrowserLanguage();
-        // Persist so subsequent loads skip detection
-        setStoredLang(detected);
-        // Apply dir/lang to document immediately (mirrors LanguageSwitcher behaviour)
-        document.documentElement.lang = detected;
-        document.documentElement.dir = RTL_LANGS.has(detected) ? "rtl" : "ltr";
-        return detected;
+        
+        // If no stored language, or if stored language differs from browser language, use detected
+        if (!stored || stored !== detected) {
+          setStoredLang(detected);
+          // Apply dir/lang to document immediately
+          document.documentElement.lang = detected;
+          document.documentElement.dir = RTL_LANGS.has(detected) ? "rtl" : "ltr";
+          return detected;
+        }
+        
+        // Use stored language
+        document.documentElement.lang = stored;
+        document.documentElement.dir = RTL_LANGS.has(stored) ? "rtl" : "ltr";
+        return getStoredLang();
       })(),
       setLang: (lang) => set({ lang }),
+
+      currency: (() => {
+        try {
+          const stored = localStorage.getItem("argi_currency");
+          if (stored) return stored as CurrencyCode;
+        } catch {}
+
+        // Detect currency from country
+        const detectedCountry = (() => {
+          try {
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const timezoneToCountry: Record<string, string> = {
+              "Asia/Kolkata": "IN",
+              "America/New_York": "US",
+              "America/Los_Angeles": "US",
+              "Europe/London": "GB",
+              "Europe/Paris": "FR",
+              "Europe/Berlin": "DE",
+              "Asia/Tokyo": "JP",
+              "Asia/Shanghai": "CN",
+              "Australia/Sydney": "AU",
+              "America/Toronto": "CA",
+              "Asia/Singapore": "SG",
+              "America/Sao_Paulo": "BR",
+              "America/Mexico_City": "MX",
+              "Africa/Johannesburg": "ZA",
+            };
+            return timezoneToCountry[timezone] || "IN";
+          } catch {
+            return "IN";
+          }
+        })();
+
+        const detectedCurrency = detectCurrencyFromCountry(detectedCountry);
+        try {
+          localStorage.setItem("argi_currency", detectedCurrency);
+        } catch {}
+        return detectedCurrency;
+      })(),
+      setCurrency: (currency) => {
+        try {
+          localStorage.setItem("argi_currency", currency);
+        } catch {}
+        set({ currency });
+      },
+
+      country: (() => {
+        try {
+          const stored = localStorage.getItem("argi_country");
+          if (stored) return stored;
+        } catch {}
+
+        // Detect country from timezone or use default
+        const detectedCountry = (() => {
+          try {
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            // Simple timezone to country mapping
+            const timezoneToCountry: Record<string, string> = {
+              "Asia/Kolkata": "IN",
+              "America/New_York": "US",
+              "America/Los_Angeles": "US",
+              "Europe/London": "GB",
+              "Europe/Paris": "FR",
+              "Europe/Berlin": "DE",
+              "Asia/Tokyo": "JP",
+              "Asia/Shanghai": "CN",
+              "Australia/Sydney": "AU",
+              "America/Toronto": "CA",
+              "Asia/Singapore": "SG",
+              "America/Sao_Paulo": "BR",
+              "America/Mexico_City": "MX",
+              "Africa/Johannesburg": "ZA",
+            };
+            return timezoneToCountry[timezone] || "IN";
+          } catch {
+            return "IN";
+          }
+        })();
+
+        try {
+          localStorage.setItem("argi_country", detectedCountry);
+        } catch {}
+        return detectedCountry;
+      })(),
+      setCountry: (country) => {
+        try {
+          localStorage.setItem("argi_country", country);
+        } catch {}
+        set({ country });
+      },
+
+      dataSavingMode: (() => {
+        try {
+          const stored = localStorage.getItem("argi_data_saving");
+          return stored === "true";
+        } catch {}
+        // Auto-enable for slow connections
+        const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
+        return connection ? connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g' : false;
+      })(),
+      setDataSavingMode: (enabled) => {
+        try {
+          localStorage.setItem("argi_data_saving", enabled.toString());
+        } catch {}
+        set({ dataSavingMode: enabled });
+      },
+
+      networkStatus: {
+        isOnline: navigator.onLine,
+        connectionType: 'unknown',
+        effectiveType: 'unknown',
+        downlink: 0,
+        rtt: 0,
+        saveData: false,
+      },
+      setNetworkStatus: (networkStatus) => set({ networkStatus }),
+
+      textOnlyMode: (() => {
+        try {
+          const stored = localStorage.getItem("argi_text_only");
+          return stored === "true";
+        } catch {}
+        return false;
+      })(),
+      setTextOnlyMode: (enabled) => {
+        try {
+          localStorage.setItem("argi_text_only", enabled.toString());
+        } catch {}
+        set({ textOnlyMode: enabled });
+      },
 
       theme: "light",
       toggleTheme: () =>
@@ -161,6 +328,10 @@ export const useAppStore = create<AppState>()(
       name: "argi-app-store",
       partialize: (s) => ({
         lang: s.lang,
+        currency: s.currency,
+        country: s.country,
+        dataSavingMode: s.dataSavingMode,
+        textOnlyMode: s.textOnlyMode,
         theme: s.theme,
         isAuthenticated: s.isAuthenticated,
         role: s.role,

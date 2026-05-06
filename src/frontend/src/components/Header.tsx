@@ -7,6 +7,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { speakText } from "./AccessibilityBar";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CurrencySelector } from "./CurrencySelector";
+import { DataSavingToggle } from "./DataSavingToggle";
+import { NetworkStatus } from "./NetworkStatus";
 
 // Local speech recognition types
 interface SpeechRecognitionResultItem {
@@ -82,8 +85,8 @@ export function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  function handleLogout() {
-    clear();
+  async function handleLogout() {
+    await clear();
     clearAuth();
     setUserMenuOpen(false);
   }
@@ -182,6 +185,8 @@ export function Header() {
       {/* Right: controls */}
       <div className="flex items-center gap-1">
         <LanguageSwitcher />
+        <CurrencySelector />
+        <DataSavingToggle />
 
         <button
           type="button"
@@ -192,6 +197,11 @@ export function Header() {
         >
           {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
         </button>
+
+        {/* Network Status - Only show on larger screens */}
+        <div className="hidden lg:block">
+          <NetworkStatus />
+        </div>
 
         {isAuthenticated ? (
           <div ref={menuRef} className="relative">

@@ -1,4 +1,6 @@
 import { speakText } from "@/components/AccessibilityBar";
+import { Testimonials } from "@/components/Testimonials";
+import { VoiceInput } from "@/components/VoiceInput";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   type NewsArticle,
@@ -655,19 +657,33 @@ export default function DashboardPage() {
       className="p-4 lg:p-6 space-y-6"
       data-ocid="dashboard.page"
     >
-      {/* Greeting */}
+      {/* Enhanced Hero Section */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="gradient-subtle rounded-2xl p-5 border border-border"
+        className="gradient-subtle rounded-2xl p-5 border border-border relative overflow-hidden"
       >
-        <h1 className="font-display text-2xl font-bold text-foreground">
-          {t("welcome", lang)}, {userName || "Kisan"}! 🌾
-        </h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          {t("farmingCompanion", lang)} — Argi Ai
-        </p>
+        <div className="relative z-10">
+          <h1 className="font-display text-2xl font-bold text-foreground">
+            {t("welcome", lang)}, {userName || "Kisan"}! 🌾
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            {t("farmingCompanion", lang)} — AI-powered crop doctor, market prices, and weather alerts
+          </p>
+          <div className="flex gap-2 mt-3 flex-wrap">
+            <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-medium">
+              200+ Languages
+            </span>
+            <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-medium">
+              Free & Secure
+            </span>
+            <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-medium">
+              Voice Support
+            </span>
+          </div>
+        </div>
+        <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl" />
       </motion.div>
 
       {/* ── ILLITERACY-FRIENDLY 2×2+1 FEATURE GRID ──────────────────────── */}
@@ -875,6 +891,15 @@ export default function DashboardPage() {
           className="text-muted-foreground flex-shrink-0 ml-auto"
         />
       </motion.button>
+
+      {/* Testimonials Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5 }}
+      >
+        <Testimonials />
+      </motion.div>
     </motion.div>
   );
 }

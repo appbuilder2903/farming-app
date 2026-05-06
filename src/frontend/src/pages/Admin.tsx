@@ -17,7 +17,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -233,10 +233,10 @@ function AnimCounter({
   useEffect(() => {
     const start = performance.now();
     function tick(now: number) {
-      const t = Math.min((now - start) / duration, 1);
-      const ease = 1 - (1 - t) * (1 - t);
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - (1 - progress) * (1 - progress);
       setVal(Math.round(ease * to));
-      if (t < 1) rafRef.current = requestAnimationFrame(tick);
+      if (progress < 1) rafRef.current = requestAnimationFrame(tick);
     }
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
@@ -440,7 +440,7 @@ function SupabaseSyncCard() {
   const [syncing, setSyncing] = useState(false);
   const addToast = useAppStore((s) => s.addToast);
 
-  function handleSync() {
+  const handleSync = useCallback(() => {
     setSyncing(true);
     setTimeout(() => {
       setSyncing(false);
@@ -450,7 +450,7 @@ function SupabaseSyncCard() {
         message: "All records up to date",
       });
     }, 1500);
-  }
+  }, [addToast]);
 
   return (
     <div
@@ -490,7 +490,8 @@ function SupabaseSyncCard() {
 // ─── Main page ────────────────────────────────────────────────────────────────
 
 export default function AdminPage() {
-  const { lang, addToast } = useAppStore();
+  const lang = useAppStore((s) => s.lang);
+  const addToast = useAppStore((s) => s.addToast);
 
   const handleViewFarmer = (farmer: (typeof FARMERS)[number]) => {
     addToast({
@@ -501,19 +502,26 @@ export default function AdminPage() {
     });
   };
 
-  function exportCsv() {
+  const exportCsv = useCallback(() => {
+    const escape = (v: string) => {
+      const s = String(v);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
     const header = "Farmer,Crop,Disease,Confidence,Date\n";
     const rows = DETECTIONS_HISTORY.map(
-      (d) => `${d.farmer},${d.crop},${d.disease},${d.confidence}%,${d.date}`,
+      (d) =>
+        `${escape(d.farmer)},${escape(d.crop)},${escape(d.disease)},${d.confidence}%,${escape(d.date)}`,
     ).join("\n");
     const blob = new Blob([header + rows], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = "argi-ai-detections.csv";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
-  }
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, []);
 
   return (
     <div
@@ -637,7 +645,7 @@ export default function AdminPage() {
           <div className="space-y-2">
             {PRICE_ANOMALIES.map((p, i) => (
               <div
-                key={p.market}
+                key={`${p.crop}-${p.market}-${i}`}
                 data-ocid={`admin.anomaly.${i + 1}`}
                 className="flex items-center justify-between p-2.5 rounded-lg bg-destructive/5 border border-destructive/20"
               >
@@ -685,6 +693,7 @@ export default function AdminPage() {
             type="button"
             onClick={exportCsv}
             data-ocid="admin.export_csv_button"
+            aria-label="Export detections as CSV"
             className="flex items-center gap-1.5 text-xs text-primary hover:underline min-h-[36px] px-2"
           >
             <Download size={13} /> Export CSV

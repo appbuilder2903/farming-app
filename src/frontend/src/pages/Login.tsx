@@ -66,11 +66,13 @@ export default function LoginPage() {
   useEffect(() => {
     if (loginStatus === "success") {
       const userId = `user_${Date.now()}`;
-      setAuth("farmer", "Kisan User", userId);
+      const userEmail = localStorage.getItem("cropwis_user_email") || "";
+      const userName = localStorage.getItem("cropwis_user_name") || "Kisan User";
+      setAuth("farmer", userName, userId);
       // Shadow write user profile to Supabase
       void supabaseSaveUserProfile({
         principal: userId,
-        name: "Kisan User",
+        name: userName,
         role: "farmer",
         lang,
       });
@@ -160,8 +162,8 @@ export default function LoginPage() {
         transition={{ duration: 0.5 }}
         className="flex flex-col items-center gap-3 pt-4 relative z-10"
       >
-        <div className="w-24 h-24 rounded-3xl gradient-primary flex items-center justify-center shadow-xl">
-          <Sprout size={48} className="text-primary-foreground" />
+        <div className="w-24 h-24 rounded-3xl gradient-primary flex items-center justify-center shadow-xl overflow-hidden">
+          <img src="/logo.png" alt="cropwis.ai logo" className="w-full h-full object-cover" />
         </div>
         <div className="text-center">
           <p className="font-display font-bold text-4xl text-foreground tracking-tight">
@@ -208,7 +210,7 @@ export default function LoginPage() {
           <span>{getLangButtonLabel()}</span>
         </motion.button>
 
-        {/* MAIN LOGIN BUTTON — big, friendly, illiteracy-first */}
+        {/* MAIN LOGIN BUTTON — id.ai (Internet Identity) */}
         <motion.button
           type="button"
           whileHover={{ scale: isLoading ? 1 : 1.02 }}
@@ -216,7 +218,7 @@ export default function LoginPage() {
           onClick={handleLogin}
           disabled={isLoading}
           data-ocid="login.primary_button"
-          aria-label="Sign in to cropwis.ai"
+          aria-label="Sign in with id.ai Internet Identity"
           className={`w-full flex flex-col items-center justify-center gap-2 py-8 rounded-2xl shadow-xl transition-smooth
             ${
               isLoading
@@ -244,10 +246,10 @@ export default function LoginPage() {
           {!isLoading && (
             <span className="text-primary-foreground/80 text-base">
               {lang === "hi"
-                ? "टैप करें — मुफ़्त और सुरक्षित"
+                ? "id.ai से लॉगिन करें — मुफ़्त और सुरक्षित"
                 : lang === "ta"
-                  ? "தட்டவும் — இலவசம் & பாதுகாப்பு"
-                  : "Tap to login — Free & Secure"}
+                  ? "id.ai மூலம் உள்நுழைக — இலவசம் & பாதுகாப்பு"
+                  : "Sign in with id.ai — Free & Secure"}
             </span>
           )}
         </motion.button>
